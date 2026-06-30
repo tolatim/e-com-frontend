@@ -1,4 +1,4 @@
-import ProductList from "../components/products/ProductList";
+import NewArrivals from "../components/new-arrivals/NewArrivals";
 import Navbar from "../components/layout/Navbar";
 import HeroSection from "../components/hero/HeroSection";
 import FeatureBar from "../components/features/FeatureBar";
@@ -9,7 +9,7 @@ function Home() {
             <HeroSection />
             <FeatureBar />
             <CollectionGrid />
-            <ProductList />
+            <NewArrivals />
         </>
         
     )

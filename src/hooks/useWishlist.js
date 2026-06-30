@@ -7,11 +7,16 @@ export function useWishlist() {
   const [error, setError] = useState(null);
 
   const fetchWishlist = async () => {
+    if (!localStorage.getItem("token")) {
+      setWishlist([]);
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
-      const data = await getWishlist(); // already res.data from the service
-      // handle plain array or { data: [...] } shape
-      setWishlist(Array.isArray(data) ? data : data.data ?? []);
+      const data = await getWishlist();
+      // setWishlist(Array.isArray(data) ? data : data.data ?? []);
+      setWishlist(Array.isArray(data) ? data : data?.data ?? []);
     } catch (err) {
       setError("Failed to load wishlist.");
     } finally {
@@ -42,10 +47,10 @@ export function useWishlist() {
   };
 
   const isInWishlist = (productId) =>
-    wishlist.some((item) => item.product_id === Number(productId));
+    wishlist.some((item) => item.product?.id === Number(productId));
 
   const getWishlistId = (productId) =>
-    wishlist.find((item) => item.product_id === Number(productId))?.id;
+    wishlist.find((item) => item.product?.id === Number(productId))?.id;
 
   return { wishlist, loading, error, add, remove, isInWishlist, getWishlistId, refetch: fetchWishlist };
 }

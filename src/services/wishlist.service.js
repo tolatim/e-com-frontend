@@ -2,7 +2,7 @@ import api from "../api/axios";
 
 export const getWishlist = async () => {
   const res = await api.get("/wishlist");
-  return res.data;
+  return res.data.data;
 };
 
 export const addToWishlist = async (productId) => {

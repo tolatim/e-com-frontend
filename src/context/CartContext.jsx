@@ -45,7 +45,7 @@ export function CartProvider({ children }) {
     await fetchCart();
   };
 
-  const cartCount = cart.reduce((sum, item) => sum + (item.quantity ?? 1), 0);
+  const cartCount = cart.length;
 
   return (
     <CartContext.Provider

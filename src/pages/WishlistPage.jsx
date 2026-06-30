@@ -1,9 +1,10 @@
 import { useWishlist } from "../hooks/useWishlist";
 import WishlistItem from "../components/wishlist/WishlistItem";
 import WishlistEmpty from "../components/wishlist/WishlistEmpty";
+import { useWishlistContext } from "../context/WishlistContext";
 
 function WishlistPage() {
-  const { wishlist, loading, error, remove } = useWishlist();
+  const { wishlist, loading, error, remove } = useWishlistContext();
 
   if (loading) return (
     <div className="container mx-auto px-4 py-16 text-center text-gray-400">

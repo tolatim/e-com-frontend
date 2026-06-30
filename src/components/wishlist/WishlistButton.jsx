@@ -1,7 +1,7 @@
-import { useWishlist } from "../../hooks/useWishlist";
+import { useWishlistContext } from "../../context/WishlistContext";
 
 function WishlistButton({ productId }) {
-  const { isInWishlist, getWishlistId, add, remove } = useWishlist();
+  const { isInWishlist, getWishlistId, add, remove } =  useWishlistContext();
   const inList = isInWishlist(productId);
 
   const toggle = () => {

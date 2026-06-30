@@ -10,7 +10,7 @@ export default function useCategories() {
         try {
             setLoading(true);
             const data = await getCategories();
-            setCategories(data);
+            setCategories(data.data);
         } catch (err) {
             setError(err);
         } finally {

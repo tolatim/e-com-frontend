@@ -9,6 +9,8 @@ import Cart from "../pages/Cart";
 import Checkout from "../pages/Checkout";
 import AboutUs from "../pages/AboutPage";
 import Contact from "../pages/Contact";
+import ProductPage from "../pages/ProductPage";
+import CollectionPage from "../pages/CollectionPage";
 
 function AppRoutes() {
     return(
@@ -22,6 +24,8 @@ function AppRoutes() {
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/about" element={<AboutUs />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/products/:slug" element={<ProductPage />} />
+            <Route path="/collections/:slug" element={<CollectionPage />} />
         </Routes>
     )
 }
